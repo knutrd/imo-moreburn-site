@@ -11,8 +11,8 @@ window.SITE_DATA = {
   //  MAIN METRICS (top of the site, just below the hero)
   // ----------------------------------------------------------
   metrics: {
-    totalBurned: "62,455",     // ex: "12,450" - total IMO tokens burned (WEEX share)
-    totalBurns: "6",           // ex: "3" - number of burn transactions executed
+    totalBurned: "66,403",     // ex: "12,450" - total IMO tokens burned (WEEX share)
+    totalBurns: "7",         // ex: "3" - number of burn transactions executed
     futuresFeeShare: "75%",    // share of futures fees rebated by WEEX
     cadence: "Monthly"         // "Weekly" / "Monthly" / "Quarterly"
   },
@@ -25,7 +25,7 @@ window.SITE_DATA = {
     accounts: "0",                        // accounts signed up via your link (WEEX dashboard)
     volume48h: "$0",                      // 48h volume traded by your referrals
     commissionsPending: "$0",             // commissions accumulated, ready to burn
-    imoBurnedViaWeex: "62,455",            // IMO already burned via WEEX fees
+    imoBurnedViaWeex: "66,403",            // IMO already burned via WEEX fees
     feesFutures: "75%",                   // futures fees rebate share
     feesSpot: "75%",                      // spot fees rebate share
     burnAllocation: "50%"                 // minimum committed to buy & burn (can go up to 100%)
@@ -93,6 +93,17 @@ window.SITE_DATA = {
   //  BURN REGISTRY
   // ----------------------------------------------------------
   burns: [
+    {
+      date: "12/11/2026",
+      forMonth: "2026-10",
+      amount: "3,948 IMO",
+      usdAmount: 1882,
+      txTotalAmount: "20,336 IMO",
+      txHash: "0xcc78e663...07eb04",
+      txUrl: "https://basescan.org/tx/0xcc78e6639a26103d82c78e4701e49e3ed6e4e31534593a2d7c07e9ad5e07eb04",
+      source: "WEEX",
+      type: "Burn"
+    },
     {
       date: "12/10/2026",
       forMonth: "2026-09",
