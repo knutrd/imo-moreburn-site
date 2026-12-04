@@ -10,6 +10,15 @@ import crypto from 'crypto';
 
 const WEEX_API = 'https://api-spot.weex.com';
 
+// UIDs whose trading volume is NOT counted anywhere on the site.
+// 9654489344 = owner's personal account (biggest trader in the WEEX dashboard).
+// Extra UIDs can be added without code via the EXCLUDED_UIDS env var
+// (comma separated).
+const EXCLUDED_UIDS = new Set([
+  '9654489344',
+  ...(process.env.EXCLUDED_UIDS || '').split(',').map(s => s.trim()).filter(Boolean)
+]);
+
 function signRequest(timestamp, method, requestPath, body, secret) {
   const message = timestamp + method.toUpperCase() + requestPath + (body || '');
   return crypto.createHmac('sha256', secret).update(message).digest('base64');
@@ -158,6 +167,9 @@ export async function aggregatePerUser(opts = {}) {
       // Absorb records from this page (unless empty - but keep paginating!)
       for (const r of records) {
         if (!r.uid) continue;
+        // Owner's personal account: excluded from every volume figure on the
+        // site (totals, month, day, leaderboard, commission estimates).
+        if (EXCLUDED_UIDS.has(String(r.uid))) continue;
         const spot = parseFloat(r.spotTradingAmount || 0);
         const futures = parseFloat(r.futuresTradingAmount || 0);
         windowVolume += spot + futures;
